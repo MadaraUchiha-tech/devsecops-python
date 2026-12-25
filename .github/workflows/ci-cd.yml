@@ -26,6 +26,12 @@ jobs:
   backend-test:
     name: Backend - lint + pytest
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: {POSTGRES_USER: test, POSTGRES_PASSWORD: test, POSTGRES_DB: test}
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U test" --health-interval 5s --health-timeout 5s --health-retries 10
     defaults:
       run: {working-directory: backend}
     steps:
@@ -40,7 +46,8 @@ jobs:
         run: ruff check .
       - name: Ruff format check
         run: ruff format --check .
-      - name: Pytest (SQLite test DB, fails the build on any failure)
+      - name: Pytest (SQLite, plus PostgreSQL for the booking race; fails the build on any failure)
+        env: {POSTGRES_TEST_URL: 'postgresql+psycopg://test:test@localhost:5432/test'}
         run: pytest -v --cov=app --cov-report=term --cov-report=xml --junitxml=pytest-report.xml
       - uses: actions/upload-artifact@v4
         if: always()

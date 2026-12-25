@@ -64,7 +64,12 @@ def _get_or_404(db: Session, appointment_id: int) -> Appointment:
 def _ensure_slot_free(
     db: Session, doctor_id: int, start: datetime, duration: int, ignore_id: int | None = None
 ) -> None:
-    """Reject the booking if it overlaps another active appointment for the same doctor."""
+    """Reject the booking if it overlaps another active appointment for the same doctor.
+
+    The doctor's row stays locked until the caller commits. Without that, two requests
+    arriving together both find the slot free and both book it.
+    """
+    db.execute(select(Doctor.id).where(Doctor.id == doctor_id).with_for_update(key_share=True))
     start = _as_utc(start)
     end = start + timedelta(minutes=duration)
     window_start = start - timedelta(hours=8)
