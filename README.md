@@ -1,4 +1,8 @@
-# CareSlot: Clinic Appointment Scheduling (DevSecOps capstone)
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/banner/heading-dark.webp"><img src="docs/banner/heading-light.webp" alt="CareSlot never books one doctor twice" width="100%"></picture></h1>
+
+<a href="https://navjeetsingh.vercel.app/#careslot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/banner/banner-still.webp"><img src="docs/banner/banner.webp" alt="20 patients, 1 appointment. Without a queue, several patients are booked at once. With the queue, exactly one is" width="100%"></picture></a>
+
+**Clinic appointment scheduling. My DevSecOps capstone.**
 
 CareSlot is the front-desk system for a small multi-doctor clinic. Reception staff use it to register patients, manage which doctors are on duty, book appointments without double-booking a doctor, and move each visit through check-in to completion.
 
